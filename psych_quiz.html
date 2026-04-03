@@ -1,0 +1,1153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Academiyah Psychology MCQ</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0d1117;
+    --surface: #161b22;
+    --surface2: #1f2937;
+    --border: #30363d;
+    --text: #e6edf3;
+    --muted: #7d8590;
+    --accent: #c9a84c;
+    --accent2: #8b6914;
+    --correct: #238636;
+    --correct-bg: #0d2618;
+    --correct-border: #238636;
+    --wrong: #da3633;
+    --wrong-bg: #2c0b0b;
+    --wrong-border: #da3633;
+    --selected: #1a3a5c;
+    --selected-border: #388bfd;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* HEADER */
+  header {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: 16px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+
+  .logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--accent);
+    letter-spacing: 0.02em;
+  }
+
+  .logo span { color: var(--text); font-weight: 400; }
+
+  .score-badge {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+    font-size: 0.85rem;
+    color: var(--muted);
+  }
+
+  .score-badge .val {
+    font-family: 'DM Mono', monospace;
+    font-size: 1rem;
+    color: var(--text);
+    font-weight: 500;
+  }
+
+  /* MAIN LAYOUT */
+  .layout {
+    display: flex;
+    flex: 1;
+    overflow: hidden;
+    height: calc(100vh - 57px);
+  }
+
+  /* SIDEBAR */
+  aside {
+    width: 260px;
+    min-width: 260px;
+    background: var(--surface);
+    border-right: 1px solid var(--border);
+    overflow-y: auto;
+    padding: 12px 0;
+  }
+
+  .sidebar-title {
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+    padding: 8px 16px 12px;
+  }
+
+  .lesson-btn {
+    width: 100%;
+    text-align: left;
+    background: none;
+    border: none;
+    padding: 10px 16px;
+    cursor: pointer;
+    color: var(--muted);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.83rem;
+    line-height: 1.4;
+    transition: all 0.15s;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    border-left: 3px solid transparent;
+  }
+
+  .lesson-btn:hover {
+    background: var(--surface2);
+    color: var(--text);
+  }
+
+  .lesson-btn.active {
+    background: var(--surface2);
+    color: var(--accent);
+    border-left-color: var(--accent);
+  }
+
+  .lesson-btn .count {
+    margin-left: auto;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.72rem;
+    background: var(--surface2);
+    padding: 2px 6px;
+    border-radius: 10px;
+    min-width: 28px;
+    text-align: center;
+    color: var(--muted);
+  }
+
+  .lesson-btn.active .count {
+    background: var(--accent2);
+    color: var(--accent);
+  }
+
+  .lesson-btn .check {
+    font-size: 0.75rem;
+    min-width: 14px;
+  }
+
+  /* MAIN CONTENT */
+  main {
+    flex: 1;
+    overflow-y: auto;
+    padding: 32px 40px;
+    max-width: 800px;
+  }
+
+  /* HOME SCREEN */
+  #home-screen {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 70vh;
+    text-align: center;
+    gap: 16px;
+  }
+
+  .home-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: var(--accent);
+    line-height: 1.2;
+  }
+
+  .home-sub {
+    color: var(--muted);
+    font-size: 1rem;
+    max-width: 400px;
+    line-height: 1.6;
+  }
+
+  .home-stats {
+    display: flex;
+    gap: 32px;
+    margin: 12px 0;
+  }
+
+  .stat-box {
+    text-align: center;
+  }
+
+  .stat-num {
+    font-family: 'DM Mono', monospace;
+    font-size: 2rem;
+    font-weight: 500;
+    color: var(--accent);
+  }
+
+  .stat-label {
+    font-size: 0.8rem;
+    color: var(--muted);
+    margin-top: 4px;
+  }
+
+  .start-hint {
+    font-size: 0.85rem;
+    color: var(--muted);
+    font-style: italic;
+  }
+
+  /* QUIZ AREA */
+  #quiz-screen { display: none; }
+
+  .lesson-header {
+    margin-bottom: 28px;
+  }
+
+  .lesson-label {
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 6px;
+  }
+
+  .lesson-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6rem;
+    font-weight: 600;
+    color: var(--text);
+    line-height: 1.3;
+  }
+
+  /* PROGRESS */
+  .progress-wrap {
+    margin-bottom: 32px;
+  }
+
+  .progress-info {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.8rem;
+    color: var(--muted);
+    margin-bottom: 8px;
+  }
+
+  .progress-bar {
+    height: 4px;
+    background: var(--border);
+    border-radius: 2px;
+    overflow: hidden;
+  }
+
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--accent2), var(--accent));
+    border-radius: 2px;
+    transition: width 0.3s ease;
+  }
+
+  /* QUESTION */
+  .question-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 28px;
+    margin-bottom: 20px;
+  }
+
+  .q-number {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.75rem;
+    color: var(--muted);
+    margin-bottom: 12px;
+  }
+
+  .q-text {
+    font-size: 1.05rem;
+    line-height: 1.65;
+    color: var(--text);
+    font-weight: 400;
+  }
+
+  .q-year {
+    margin-top: 10px;
+    font-size: 0.75rem;
+    color: var(--muted);
+    font-style: italic;
+  }
+
+  /* OPTIONS */
+  .options-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 24px;
+  }
+
+  .option-btn {
+    width: 100%;
+    text-align: left;
+    background: var(--surface);
+    border: 1.5px solid var(--border);
+    border-radius: 8px;
+    padding: 14px 18px;
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.95rem;
+    color: var(--text);
+    transition: all 0.15s;
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    line-height: 1.5;
+  }
+
+  .option-btn:hover:not(:disabled) {
+    border-color: var(--accent);
+    background: rgba(201, 168, 76, 0.06);
+  }
+
+  .option-btn:disabled { cursor: default; }
+
+  .option-btn .opt-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.8rem;
+    font-weight: 500;
+    min-width: 22px;
+    padding-top: 1px;
+    color: var(--muted);
+  }
+
+  .option-btn.correct {
+    background: var(--correct-bg);
+    border-color: var(--correct-border);
+    color: #3fb950;
+  }
+
+  .option-btn.correct .opt-label { color: #3fb950; }
+
+  .option-btn.wrong {
+    background: var(--wrong-bg);
+    border-color: var(--wrong-border);
+    color: #ff7b72;
+  }
+
+  .option-btn.wrong .opt-label { color: #ff7b72; }
+
+  .option-btn .result-icon {
+    margin-left: auto;
+    font-size: 1rem;
+    min-width: 20px;
+    text-align: right;
+  }
+
+  /* ACTIONS */
+  .actions {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+  }
+
+  .btn {
+    padding: 10px 22px;
+    border-radius: 8px;
+    border: none;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+
+  .btn-primary {
+    background: var(--accent);
+    color: #000;
+  }
+
+  .btn-primary:hover { background: #e0bc5e; }
+
+  .btn-secondary {
+    background: var(--surface2);
+    color: var(--text);
+    border: 1px solid var(--border);
+  }
+
+  .btn-secondary:hover { background: var(--border); }
+
+  .btn:disabled {
+    opacity: 0.4;
+    cursor: default;
+  }
+
+  .q-position {
+    margin-left: auto;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.8rem;
+    color: var(--muted);
+  }
+
+  /* RESULT SCREEN */
+  #result-screen {
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 70vh;
+    text-align: center;
+    gap: 20px;
+  }
+
+  .result-emoji { font-size: 3.5rem; }
+
+  .result-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--accent);
+  }
+
+  .result-score {
+    font-family: 'DM Mono', monospace;
+    font-size: 3.5rem;
+    font-weight: 500;
+    color: var(--text);
+  }
+
+  .result-score span { color: var(--muted); font-size: 2rem; }
+
+  .result-breakdown {
+    display: flex;
+    gap: 24px;
+    font-size: 0.9rem;
+    color: var(--muted);
+  }
+
+  .result-breakdown .correct-c { color: #3fb950; }
+  .result-breakdown .wrong-c { color: #ff7b72; }
+
+  /* SCROLLBAR */
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+
+  /* MOBILE */
+  @media (max-width: 700px) {
+    aside { display: none; }
+    main { padding: 20px 16px; }
+    .home-title { font-size: 1.8rem; }
+    .home-stats { gap: 20px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">Academiyah <span>Psychology MCQ</span></div>
+  <div class="score-badge">
+    <div>Session Score <span class="val" id="hdr-score">—</span></div>
+    <div>Accuracy <span class="val" id="hdr-acc">—</span></div>
+  </div>
+</header>
+
+<div class="layout">
+  <aside id="sidebar"></aside>
+
+  <main id="main-content">
+    <!-- HOME -->
+    <div id="home-screen">
+      <div class="home-title">Psychology<br>MCQ Trainer</div>
+      <div class="home-sub">Select a lesson from the sidebar to begin. All questions are sourced directly from the Academiyah booklet.</div>
+      <div class="home-stats">
+        <div class="stat-box">
+          <div class="stat-num" id="total-q-count">0</div>
+          <div class="stat-label">Total Questions</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-num" id="total-l-count">0</div>
+          <div class="stat-label">Lessons</div>
+        </div>
+      </div>
+      <div class="start-hint">← Click any lesson to start</div>
+    </div>
+
+    <!-- QUIZ -->
+    <div id="quiz-screen">
+      <div class="lesson-header">
+        <div class="lesson-label" id="q-lesson-label"></div>
+        <div class="lesson-title" id="q-lesson-title"></div>
+      </div>
+      <div class="progress-wrap">
+        <div class="progress-info">
+          <span>Progress</span>
+          <span id="prog-text">0 / 0</span>
+        </div>
+        <div class="progress-bar"><div class="progress-fill" id="prog-fill" style="width:0%"></div></div>
+      </div>
+      <div class="question-card">
+        <div class="q-number" id="q-num"></div>
+        <div class="q-text" id="q-text"></div>
+        <div class="q-year" id="q-year"></div>
+      </div>
+      <div class="options-list" id="options-list"></div>
+      <div class="actions">
+        <button class="btn btn-secondary" id="prev-btn" onclick="navigate(-1)">← Prev</button>
+        <button class="btn btn-primary" id="next-btn" onclick="navigate(1)">Next →</button>
+        <div class="q-position" id="q-pos"></div>
+      </div>
+    </div>
+
+    <!-- RESULT -->
+    <div id="result-screen">
+      <div class="result-emoji" id="result-emoji">🎓</div>
+      <div class="result-title">Lesson Complete!</div>
+      <div class="result-score" id="result-score">0 <span>/ 0</span></div>
+      <div class="result-breakdown">
+        <span class="correct-c" id="res-correct">✓ 0 correct</span>
+        <span class="wrong-c" id="res-wrong">✗ 0 wrong</span>
+        <span id="res-skip">– 0 skipped</span>
+      </div>
+      <div style="display:flex;gap:12px;margin-top:8px;">
+        <button class="btn btn-primary" id="retry-btn">Retry Lesson</button>
+        <button class="btn btn-secondary" onclick="showHome()">← All Lessons</button>
+      </div>
+    </div>
+  </main>
+</div>
+
+<script>
+// ============================================================
+//  DATA
+// ============================================================
+// Format: { q: "question", opts: ["a","b","c","d"], ans: 0, year: "2017" }
+// ans = 0-based index of correct answer
+
+const LESSONS = [
+{
+  id: 'L1', title: 'Introduction to Psychology',
+  questions: [
+    { q: "What is the method used to find the relationship between two psychological traits?", opts: ["Correlational","Experimental","Observational"], ans: 0, year: "2014, 2016 Final" },
+    { q: "What is psychology?", opts: ["One cannot distinguish between mind and body","Psychology only studies behaviors","Psychology is the science of mind"], ans: 2, year: "2015" },
+    { q: "Someone rushed and entered your office, skipping people waiting before him. What's your perspective if following fundamental attribution error?", opts: ["He is rude","He has an emergency","He was told by his employee"], ans: 0, year: "2016" },
+    { q: "Salma attributes her 'A' grade to luck, undermining her many hours of hard work. How can her explanation be described?", opts: ["Overjustification effect","Fundamental attribution error","Underestimating error","Law of effect"], ans: 0, year: "2017" },
+    { q: "A study found that the more women attend child training sessions, the less likely they require pain medication at childbirth. How is this explained?", opts: ["Negative correlation","Negative causation","Positive correlation","Positive causation"], ans: 0, year: "2017, 2018 Final" },
+    { q: "Marcus wanted to test if increasing noise levels would increase a person's blood pressure. What is the dependent variable?", opts: ["Noise levels","Person's blood pressure","Person's previous health"], ans: 1, year: "2017 Final" },
+    { q: "What is meant by temporal contiguity?", opts: ["CS and UCS are conditioned close together in time","CS and UCS are conditioned close together in kind","CS and UCS are conditioned close together in space","CS and UCS are not conditioned together"], ans: 0, year: "2018" },
+    { q: "Research shows that rewarding activities with intrinsic motivational drive (e.g., reading) will decrease motivation. What theory is used?", opts: ["Underestimation error","Fundamental attribution error","Law of effect","Overjustification effect"], ans: 3, year: "2018" },
+    { q: "After his parents gave him money as an incentive to read more, the child's motivation to read decreased. What is the effect?", opts: ["Fundamental attribution error","Fundamental rewarding error","Overjustification effect","Underestimating error"], ans: 2, year: "2019, 2021" },
+    { q: "Ahmed is a healthy, athletic, optimistic, and outgoing businessman but has liver cancer. According to what level is he considered ill?", opts: ["Psychosocial","Behavioral","Cultural","Social"], ans: 0, year: "2019 Final, 2021 Final" },
+    { q: "You blame your patient for his problems and attribute them to his personality. What is this called?", opts: ["Fundamental attributional error","Over justification effect"], ans: 0, year: "2020" },
+    { q: "Researchers plan to test a hypothesis (younger drivers have a faster reaction time). What is the reaction time considered to be?", opts: ["Independent variable","Predictor variable","Dependent variable","Survey result"], ans: 2, year: "2022, 2023" },
+    { q: "Sawyer syndrome is a genetic disorder that affects sexual organs. How does it inform us about the nature-nurture debate?", opts: ["Genetics and environment work together","Genetic predisposition overweighs environmental factors"], ans: 0, year: "2019, 2021, 2022, 2023" },
+    { q: "Sara failed the exam because of her sickness. Her friend Nora thinks it was because of Sara's lazy character. How can Nora's explanation be described?", opts: ["Fundamental attribution error","Over justification effect","Law of effect","Understanding error"], ans: 0, year: "2022" },
+    { q: "What do Ethologists do?", opts: ["Attempt to study the behavior of animals in their natural habitat","Demonstrate that behavior can be isolated and studied under controlled conditions","Demonstrate normal development of behavior","Attempt to study animals in laboratory labs"], ans: 0, year: "2022" },
+    { q: "After his father gave him money to play tennis, his motivation to play tennis decreased. What does this describe?", opts: ["Fundamental attribution error","Fundamental rewarding error","Over justification effect","Over reinforcement effect"], ans: 2, year: "2022" },
+    { q: "Your colleague shows up minutes before the end of a hospital meeting (you don't know he was ill) and you see it as disrespect. What is this an example of?", opts: ["The self-serving bias","Basic attribution theory","Over justification effect","Fundamental attribution error"], ans: 3, year: "2023" },
+  ]
+},
+{
+  id: 'L2', title: 'Psychological Development in Children',
+  questions: [
+    { q: "What is the term used to describe innately determined growth?", opts: ["Growth","Development","Progression","Maturation"], ans: 3, year: "2014" },
+    { q: "Ahmed's parents got a raise and work longer hours, so they can't watch Ahmed, and he started smoking. According to Bronfenbrenner's ecological model, what system is represented?", opts: ["Exosystem","Microsystem","Macrosystem","Mesosystem"], ans: 0, year: "2015, 2016, 2017, 2018" },
+    { q: "A child rolled over at 3 months, crawled at 7 months, walked at 12 months. What is the innately determined timetable of growth and change called?", opts: ["Maturation","Development","Growth"], ans: 0, year: "2016" },
+    { q: "Maternal infections with Rubella in the first trimester are an important cause of congenital cataracts. What can be inferred about the first trimester for fetal vision development?", opts: ["Critical period","Hierarchical stage","Maturational stage","Sensitive time"], ans: 0, year: "2016 Final, 2019, 2020 Final" },
+    { q: "You touch the cheek of a 3-month-old infant and he immediately turns his head to the side you touched. What is this called?", opts: ["Intermodal perception","Tonic neck reflex","Rooting reflex","Contrast sensitivity"], ans: 2, year: "2017" },
+    { q: "What does the Visual Cliff Experiment suggest?", opts: ["Infants perceive depth only when they begin walking","Crawling babies can perceive depth","Infants don't perceive depth"], ans: 1, year: "2017 Final, 2018 Final" },
+    { q: "What best describes cephalocaudal development?", opts: ["A child learning to talk before learning to read","A child being able to walk before kicking a ball","An infant lifting his head before lifting his chest","An infant using his arms before using his fingers for fine motor skills"], ans: 2, year: "2018, 2016, 2017 Final, 2020" },
+    { q: "Which of the following is true about motor skill development?", opts: ["The sequence, not the time, is universal","The time, not the sequence, is universal","It develops slowly by the environment"], ans: 0, year: "2018 Final" },
+    { q: "Swyer syndrome is a rare genetic disorder affecting the reproductive system. What is understood from it about the nature and nurture debate?", opts: ["Genetics are more important than environment","Genetics and environment influence development at multiple stages","Environmental effect is after birth"], ans: 1, year: "2019, 2021" },
+    { q: "Mona has a flexible work schedule that indirectly enhances her children's development because she uses time off to teach them. What kind of interaction does this display?", opts: ["Exosystem","Mesosystem","Macrosystem","Microsystem"], ans: 0, year: "2019 Final, 2020 Final" },
+    { q: "When can the baby recognize his mother's voice?", opts: ["At birth","Before birth","After 3 months from birth"], ans: 1, year: "" },
+    { q: "Which of the following is a part of the child's microsystem?", opts: ["The government of the country they live in","The relationship with his or her teacher","The customs of the society they are a part of","The parents' inflexible work schedule"], ans: 1, year: "" },
+    { q: "Sarah's school encourages critical thinking and creativity to help students engage in society more effectively in the future. Which ecological system does this represent?", opts: ["Exosystem","Microsystem","Macrosystem","Mesosystem"], ans: 1, year: "2022" },
+    { q: "Babies can control their arm and trunk before fingers. What development does this describe?", opts: ["Proximocuadal","Cephalocuadal","Proximodistal","Cephalodistal"], ans: 2, year: "2022, 2023" },
+    { q: "Children who grew up during COVID-19 may have had disruptions in their education and social life. Under which category of ecological model does this major historical event fall?", opts: ["Mesosystem","Exosystem","Macrosystem","Microsystem"], ans: 2, year: "2023" },
+  ]
+},
+{
+  id: 'L3', title: 'Cognitive Development of Children',
+  questions: [
+    { q: "A child is given 2 equal clay balls, then one is flattened. According to Piaget's theory, what did they try to measure?", opts: ["Conservation","Irreversibility","Centration","Static reasoning"], ans: 0, year: "2014–2018" },
+    { q: "In school, children are learning parts of a plant and the life cycle of a butterfly. According to Piaget, at which stage are these children?", opts: ["Sensorimotor","Preoperational","Concrete operational","Formal operational"], ans: 2, year: "2014 Final, 2016 Final" },
+    { q: "A baby changed from being breastfed to drinking bottled milk. What is this called?", opts: ["Accommodation","Assimilation","Adaptation"], ans: 1, year: "2015" },
+    { q: "A child learns that not all nurses are females. What type of cognitive task did he develop?", opts: ["Assimilation","Accommodation","Adaptation"], ans: 1, year: "2016–2020" },
+    { q: "Which of the following traits describes a pre-operational thinker? (A pre-operational thinker cannot understand other people's perspectives.)", opts: ["Egocentrism","Reversibility","Classification","Deductive reasoning"], ans: 0, year: "2017, 2021" },
+    { q: "Which of the following does a child develop by the end of his first year of life?", opts: ["Self-awareness and guilt","Self-awareness and stranger wariness","Self-awareness and separation anxiety","Stranger wariness and separation anxiety"], ans: 3, year: "2017" },
+    { q: "A child's distress over separation from their mother peaks at 14–18 months and then declines. What is the reason for this decline?", opts: ["Memory and autonomy","Maturation and synchrony","Memory and maturation","Autonomy and maturation"], ans: 0, year: "2018" },
+    { q: "Which characteristic is present in the Concrete-Operational stage of Piaget's theory?", opts: ["Classification","Egocentrism","Centration","Static Reasoning"], ans: 0, year: "2018 Final" },
+    { q: "Saud had a bad experience at a hospital and now hates all hospitals and healthcare facilities. What type of reasoning is this?", opts: ["Inductive","Logical"], ans: 0, year: "2019" },
+    { q: "What is the main characteristic of preoperational thought?", opts: ["Egocentrism","Deductive reasoning","Reversibility"], ans: 0, year: "2020 Final" },
+    { q: "Which of the following do concrete operational thinkers struggle with?", opts: ["Conservation","Understanding other people's perspective","Understanding other people's thinking","Understanding abstract ideas"], ans: 3, year: "2021" },
+    { q: "Dhari noticed that Ali is intelligent. Ali is in the chess club. Every student in the chess club is intelligent. What type of reasoning is this?", opts: ["Logical","Inductive","Empirical","Deductive"], ans: 1, year: "2022" },
+    { q: "You touch the cheek of a 3-month-old infant and he immediately turns his head to the side touched. What is this called?", opts: ["Suck reflex","Babinski reflex","Tonic neck reflex","Rooting reflex"], ans: 3, year: "2017, 2018, 2022, 2023" },
+    { q: "Your patient shows signs of egocentrism. You ask the patient to express his condition if he was able to understand. Which Piaget stage is this?", opts: ["Sensorimotor","Preoperational","Concrete operational","Formal operational"], ans: 1, year: "2022" },
+    { q: "Sam received a new oval toy ball (unlike his usual round ones). What should Sam do to understand how to play with it?", opts: ["Organize","Assimilate","Re-order","Accommodate"], ans: 3, year: "2022" },
+    { q: "A child cries when seeing a big dog like the one that bit him, but not when seeing a small dog. This is an example of:", opts: ["Discrimination","Generalization","Sanitization","Second order conditioning"], ans: 0, year: "2022" },
+    { q: "What stage of Piaget's cognitive theory involves abstract thinking and solving complex problems?", opts: ["Formal operation","Concrete","Sensorimotor","Pre-operation"], ans: 0, year: "2022, 2023" },
+    { q: "You beat your friend four out of five times in chess. You think you'll beat him tomorrow. What type of reasoning are you using?", opts: ["Inductive","Deductive","Logical","Empirical"], ans: 0, year: "2023" },
+  ]
+},
+{
+  id: 'L4', title: 'Adolescent Development',
+  questions: [
+    { q: "Nora wants to be an elementary teacher like her mother and grandmother. She didn't explore other majors. What identity path is she following?", opts: ["Identity foreclosure","Identity diffusion","Identity moratorium"], ans: 0, year: "2014–2018" },
+    { q: "A 16-year-old boy changes his clothes constantly before leaving the house to make sure he is presentable for everyone watching him. What aspect of adolescent egocentrism is that?", opts: ["Imaginary audience","Invincibility fable","Personal fable"], ans: 0, year: "2014, 2015, 2016" },
+    { q: "Sami likes to ride his motorbike at high speeds thinking nothing bad will ever occur. Which part of adolescent egocentrism is this?", opts: ["Egocentrism","Imaginary audience","Personal Fable","Invincibility fable"], ans: 3, year: "2014 Final, 2016 Final" },
+    { q: "After a person reaches sexual maturity, how does his probability of death change?", opts: ["Increases","Decreases","Increases then decreases"], ans: 0, year: "2015, 2016, 2023" },
+    { q: "Adolescents are usually impulsive, high-risk takers, illogical, and aggressive. How can this best be explained?", opts: ["The prefrontal lobe is fully developed during early brain development","The limbic system develops before the prefrontal lobe","The prefrontal lobe matures before the limbic system","Synaptic pruning of the prefrontal lobe occurs earlier"], ans: 1, year: "2017, 2018" },
+    { q: "According to Delayed Phase Preference, what should schools do?", opts: ["The school day should start later","The school day should start earlier","The school day should start later at night"], ans: 0, year: "2017 Final" },
+    { q: "According to Erikson's theory, what is the crisis of adolescence?", opts: ["Trust vs. Mistrust","Industry vs. Inferiority","Identity vs. Identity diffusion","Autonomy vs. Shame"], ans: 2, year: "2019, 2023" },
+    { q: "Hamad is 15 years old and started making trouble at school and being reckless. What explains why Hamad is being reckless?", opts: ["Many neural connections which inhibited his decision making","The prefrontal cortex is not developed yet, which is responsible for decision making","The prefrontal is developed before the limbic system, which inhibited decision making","Myelination of neurons, which inhibited his decision making"], ans: 1, year: "2019, 2021 Final, 2022" },
+    { q: "What brain change affects adolescent decision making?", opts: ["The prefrontal cortex is not fully developed yet, responsible for decision making","Myelination of neurons, which inhibits decision making","Many neural connections, which inhibit decision making"], ans: 0, year: "2020" },
+    { q: "What structure develops in the adolescent's brain and continues developing into late adolescence and early adulthood?", opts: ["The system where emotions are processed develops before the prefrontal cortex","Increase in white matter in the prefrontal cortex due to myelination","A decrease in grey matter due to synaptic pruning","Hypersensitivity to anticipated rewards"], ans: 0, year: "2021" },
+    { q: "Nora wants to be an elementary teacher like her mother and grandmother before her. She did not explore the major. What identity path is she following?", opts: ["Identity foreclosure","Identity achievement","Identity moratorium","Identity diffusion"], ans: 0, year: "2022" },
+  ]
+},
+{
+  id: 'L5-7', title: 'Nature of Learning, Classical & Operant Conditioning',
+  questions: [
+    { q: "According to Rescorla, what factor regarding the stimulus is the most important in conditioning?", opts: ["Reinforcement","Predictability"], ans: 1, year: "2013" },
+    { q: "Which term is used when a conditioned stimulus is presented alone repeatedly without pairing it with an unconditioned stimulus?", opts: ["First order conditioning","Extinction","Acquisition","Second order conditioning"], ans: 1, year: "2014–2018, 2023" },
+    { q: "How does an instrumental conditioning response contrast with the typical response of classical conditioning?", opts: ["It is a reflex","Does not have an effect","New response","Considered as a UCR"], ans: 2, year: "2014, 2016" },
+    { q: "Taste aversion is an example of which of the following?", opts: ["Classical conditioning","Instrumental conditioning","Plausible","Spurious conditioning"], ans: 0, year: "2014, 2017, 2018, 2021 Final" },
+    { q: "According to the old Kuwaiti saying 'those who do not listen to advice will be lost', this is classified as:", opts: ["Classical conditioning","Instrumental conditioning","Spurious association","Plausible conditioning"], ans: 1, year: "2014, 2018 Final" },
+    { q: "A kid was bitten by a dog. He gets scared when he sees that dog but not when he sees a poodle at his grandmother's house. What characteristic of learning is this?", opts: ["Stimulus generalization","Stimulus discrimination","Spontaneous recovery"], ans: 1, year: "2014–2016, 2019 Final, 2020 Final" },
+    { q: "What is Ethology?", opts: ["The study of animals and their natural habitat","The study of animals under controlled conditions"], ans: 0, year: "2015, 2020" },
+    { q: "Which of the following statements best defines 'temporal contiguity'?", opts: ["US & CS are together in time","US & CS are together in kind","US & CS are not presented together","US & CS are together in place"], ans: 0, year: "2014 Final, 2015, 2017, 2020 Final" },
+    { q: "A rat is in a Skinner box. Every time the light turns on, food is placed inside. What characterizes the light in this scenario?", opts: ["Unconditioned stimulus","Conditioned stimulus","Unconditioned response","Conditioned response"], ans: 1, year: "2017 Final, 2021" },
+    { q: "A kid was bitten by a large dog. He got scared of large dogs but not small dogs. What characteristic of learning is described?", opts: ["Stimulus Discrimination","Stimulus Generalization"], ans: 0, year: "2018" },
+    { q: "Is there a difference between positive and negative punishment?", opts: ["No, they are the same","In positive punishment something is added; in negative punishment something is taken away","In positive punishment something is taken away; in negative punishment something is added","Negative punishment is always cruel"], ans: 1, year: "2018, 2021" },
+    { q: "What pattern of reinforcement has a strong response and is hard to extinguish?", opts: ["Fixed ratio","Variable ratio","Fixed interval","Variable interval"], ans: 1, year: "2018 Final" },
+    { q: "What is the best example of a variable ratio schedule?", opts: ["Getting paid for every 10 manufactured shoes","Mail delivery","Slot machine","Waiting for a phone call"], ans: 2, year: "2019, 2021" },
+    { q: "What is spontaneous recovery?", opts: ["When CR returns after not seeing CS","When CS returns after seeing CR","When CR returns after seeing CS","When CS returns after not seeing CR"], ans: 0, year: "2019, 2021" },
+    { q: "In classical conditioning, a light turns on every time the dog is given food. What is the light considered to be?", opts: ["Unconditioned stimulus","Conditioned stimulus","Unconditioned response","Conditioned response"], ans: 1, year: "2019" },
+    { q: "What term best describes the behavior of the cats in Thorndike's experiment demonstrating the law of effect?", opts: ["Intelligent","Insensitive to consequences","Insightful","Trial-and-error"], ans: 3, year: "2021" },
+    { q: "A father asks his son to clean his room, but the son refuses. The father then cleans it himself to stop the mess. What is this?", opts: ["Positive reinforcement","Positive punishment","Negative reinforcement","Negative punishment"], ans: 2, year: "2021" },
+    { q: "What are systematic desensitization and in vivo exposure considered as?", opts: ["Classical conditioning","Operant conditioning","Selective reinforcement","Psychodynamic therapy"], ans: 0, year: "2021 Final" },
+    { q: "In classical conditioning, what is the consequence of repeatedly presenting a conditioned stimulus without pairing it with an unconditioned stimulus?", opts: ["First order condition","Extinction","Acquisition","Second order condition"], ans: 1, year: "2022" },
+    { q: "If you eat lunch every day at noon but ate lunch earlier today — when you notice it's noon, you get hungry regardless. What is this an example of?", opts: ["Classical conditioning","Imprinting","Habituation"], ans: 0, year: "2022, 2023" },
+    { q: "What does the principle of extinction assume about emotional problems?", opts: ["Prehistoric","Develops from childhood experiences","Erased from mental lexicon","Unlearned"], ans: 3, year: "2022, 2023" },
+    { q: "The dog normally salivates at food. A bell rings every time food is given. The dog salivates every time the bell rings. What does this describe?", opts: ["Instrumental response","Observational learning","Behavioral learning","Habituation"], ans: 2, year: "2022, 2023" },
+    { q: "How would an instrumental response contrast with a typical response in classical conditioning?", opts: ["Resembles the UCR","It is reflexive","It may be new","Doesn't have an effect"], ans: 2, year: "2022, 2023" },
+    { q: "What pattern of reinforcement has a strong response and is hard to extinguish?", opts: ["Variable ratio","Fixed ratio","Variable interval","Fixed interval"], ans: 0, year: "2022, 2023" },
+  ]
+},
+{
+  id: 'L8', title: 'Personality & Social Development of Children',
+  questions: [
+    { q: "Between 14- and 18-months, children's distress peaks over separation from their parents. Which two factors are associated with the onset and decline of this fear?", opts: ["Memory and Autonomy","Autonomy and synchrony"], ans: 0, year: "2014, 2016" },
+    { q: "What type of temperament is associated with excess of blood?", opts: ["Choleric","Melancholic","Phlegmatic","Sanguine"], ans: 3, year: "2013" },
+    { q: "Children's distress over separation from their mothers peaks at 14–18 months and then declines. This is observed in different cultures. What is the reason?", opts: ["Memory and autonomy","Maturation and synchrony","Memory and maturation","Autonomy and maturation"], ans: 0, year: "2015, 2017 Final" },
+    { q: "Stress can be reduced if we take the event as:", opts: ["Uncontrolled","Controlled even if you do not exercise the control","Believed to be controlled when you exercise the control"], ans: 1, year: "2016" },
+    { q: "In an experiment by Harlow, an infant monkey was placed with two artificial mothers. Which statement is true?", opts: ["They preferred the wire mother as it gave food","They explored strange objects when they had contact with the wire mother","They preferred the cloth mother, regardless of who gave food","They did not have a particular preference"], ans: 2, year: "2014–2018 Final" },
+    { q: "What does the 'rouge on the nose' procedure test?", opts: ["Face perception","Early memory","Development of language skills","Visual self-recognition"], ans: 3, year: "2019" },
+    { q: "What is a prerequisite for embarrassment and guilt in the 2nd year of life?", opts: ["Self-actualization","Self-awareness","Self-esteem","Self-efficacy"], ans: 1, year: "2019, 2021" },
+    { q: "What, according to Erikson, is the crisis of adolescence?", opts: ["Trust VS Mistrust","Autonomy VS Shame","Industry VS Inferiority","Identity VS Identity Diffusion"], ans: 3, year: "2022" },
+    { q: "What psychological concept is a prerequisite to self-conscious emotions such as guilt and embarrassment that develop in the second year of life?", opts: ["Self-actualization","Self-awareness","Self-esteem","Self-efficacy"], ans: 1, year: "2022" },
+    { q: "When is stranger wariness developed?", opts: ["10 months","Infancy","4th birthday"], ans: 0, year: "2023" },
+  ]
+},
+{
+  id: 'L9', title: 'Sensation & Sensory Processes',
+  questions: [
+    { q: "If the Weber's constant for a sound intensity of 200Hz is 1%, what is the JND of a sound intensity of 500Hz?", opts: ["2","2.5","4.5","5"], ans: 3, year: "2014, 2015" },
+    { q: "At first a participant tastes nothing in sugar water. What is the point at which the subject begins to taste it as sugary?", opts: ["Just noticeable difference","Absolute threshold","Difference threshold","Weber's constant"], ans: 1, year: "2015" },
+    { q: "If Weber's constant for a sound intensity of 200 Hz is 1%, what is the JND of sound intensity of 600Hz?", opts: ["5","5.5","6","6.5"], ans: 2, year: "2016" },
+    { q: "What is the weakest light that can be reliably discriminated from darkness?", opts: ["Absolute threshold","Difference threshold","Just noticeable difference","Weber constant"], ans: 0, year: "2016, 2018" },
+    { q: "What describes our ability to detect change in stimulus intensity?", opts: ["The amount of change necessary is the same across all senses","The amount of change necessary is the same across all stimuli intensities","To detect a change, the difference must be larger in weak stimulus than in strong stimulus","To detect a change, the difference must be larger in strong stimulus than in weak stimulus"], ans: 3, year: "2016 Final, 2019, 2020 Final" },
+    { q: "If the Weber's constant for a sound intensity of 200 Hz is 1%, what is the JND of sound intensity of 600 Hz?", opts: ["4.0","4.5","6.0","6.5"], ans: 2, year: "2017" },
+    { q: "What is the minimum magnitude of a stimulus that can be reliably detected from no stimulus at all?", opts: ["Absolute threshold","Difference threshold","Just noticeable difference"], ans: 0, year: "2017 Final" },
+    { q: "By what primary means is stimulus intensity coded?", opts: ["Temporal pattern","Rate of neural firing","Specific neural pathways"], ans: 1, year: "2018 Final" },
+    { q: "If the Weber's constant for a person's weight of 10kg is 1%, what is the JND of weight of 80kg?", opts: ["8","88","18","10"], ans: 0, year: "2019" },
+    { q: "A 250 fils increase in the price of a candy bar is easier to detect than a 250 fils increase in the price of a cellular phone. This is related to?", opts: ["Absolute threshold","Weber's law","Signal theory","Opponent-process effect"], ans: 1, year: "2020" },
+    { q: "What is the relation between JND and initial intensity according to Weber's law?", opts: ["When initial intensity is large, the JND is small","When initial intensity is large, the JND is large","No relation between them","None of the above"], ans: 0, year: "2021" },
+    { q: "How long does sensory register last?", opts: ["Hours","Indefinitely","Minute","Second"], ans: 3, year: "" },
+    { q: "If the JND of 10kg is 1, what is the JND of 80kg?", opts: ["1","2","4","8"], ans: 3, year: "2022" },
+    { q: "What ability can damage to the fovea directly impact?", opts: ["Seeing in dim light","Detecting motion","Seeing details and sharp images","Perceiving colors accurately"], ans: 2, year: "2022, 2023" },
+    { q: "What processing error exists when one image produces two different mental images?", opts: ["Sensory","Perception","Visual","Motor"], ans: 1, year: "2022" },
+  ]
+},
+{
+  id: 'L10-11', title: 'Perception',
+  questions: [
+    { q: "What term describes motion observed in a motion picture?", opts: ["Stroboscopic","Stereoscopic","Absolute","Relative"], ans: 0, year: "2019, 2021" },
+    { q: "What is the term used to describe motion perceived by normal people when no real motion has occurred (basis for motion in movies)?", opts: ["Relative","Stroboscopic","Brownian","Absolute"], ans: 1, year: "2014–2020" },
+    { q: "When is binocular disparity considered the largest?", opts: ["Seen at near distance","Seen from far away","Seen at an angle","Seen with one eye"], ans: 0, year: "2014, 2016 Final, 2019, 2020 Final" },
+    { q: "When you identify a cake on a plate in front of you, what kind of perceptual process is happening?", opts: ["Continuity","Proximity","Closure","Figure-ground"], ans: 3, year: "2014" },
+    { q: "There is always some difference between reality and what we perceive. What best describes this perceptual processing?", opts: ["Top down","Unrealistic","Bottom-up","Subjective"], ans: 0, year: "2014 Final, 2019 Final, 2021 Final" },
+    { q: "Which monocular cue helps us perceive an object closer to the horizon as being farther away?", opts: ["Shadowing","Perspective","Interposition","Relative height"], ans: 3, year: "2014 Final, 2019, 2020, 2021 Final" },
+    { q: "Which context helps perception of an ambiguous situation?", opts: ["Perception is more accurate in unfamiliar context","Perception errors happen in familiar context","Perception of ambiguous situation is regardless of context","Perception stimuli are faster in familiar context"], ans: 3, year: "2015, 2017, 2018" },
+    { q: "Camouflage clothing interferes with which Gestalt perceptual theory?", opts: ["Closure","Figure-ground","Proximity","Similarity"], ans: 1, year: "2015, 2016" },
+    { q: "Two people see the same picture but with different meaning. What is this?", opts: ["Perception","Visualization"], ans: 0, year: "2016" },
+    { q: "According to depth cue, for which description would the object appear farther away?", opts: ["For objects on the ground, objects that are lower in the visual field","For objects on the ground, objects that are higher in the visual field","For objects in the sky, objects that are higher in the visual field","For objects either on the ground or in the sky, objects above the horizon"], ans: 1, year: "2017" },
+    { q: "You are able to see the apple as red despite changes in the light source. What is this an example of?", opts: ["Size constancy","Perceptual constancy","Shape constancy"], ans: 1, year: "2017, 2018" },
+    { q: "In a crowded room, you attend to your conversation with a friend with the exclusion of other noise. What organizational principle does this illustrate?", opts: ["Figure-ground","Shape constancy","Grouping","Depth perception"], ans: 0, year: "2018 Final" },
+    { q: "Which of the following describes the 'McGurk effect'?", opts: ["Visual encoding error","Auditory encoding error","Illusory conjunction","Auditory conjunction"], ans: 2, year: "2018 Final, 2020" },
+    { q: "What is a subset of monocular cue where an object closer to the horizon appears farther away?", opts: ["Relative height / relative size","Interposition","Perspective"], ans: 0, year: "2019" },
+    { q: "Regarding McGurk effect, what is not synchronized?", opts: ["Visual & sound","Sound & writing","Visual & writing"], ans: 0, year: "2019, 2021" },
+    { q: "When we want to see the details of an object, we routinely move our eyes so that the object is projected onto what?", opts: ["Retina","Optic nerve","Fovea","Pupil"], ans: 2, year: "2020" },
+    { q: "Change blindness is a pitfall of what function of perception?", opts: ["Attention","Recognition","Localization","Abstraction"], ans: 0, year: "2020" },
+    { q: "What type of motion are we better at detecting?", opts: ["Relative motion","Absolute motion","Motion parallax","Motion behind a uniform color"], ans: 0, year: "2020 Final, 2023" },
+    { q: "Which of the following is true about motion parallax?", opts: ["While painting you must overlap objects to give more depth","When riding a train, trees closer to you appear to move faster than those in the distance","As you drive, the two sides of the road converge on the horizon","You see people in the back row appear fuzzier than those in the front"], ans: 1, year: "2021" },
+    { q: "What is stroboscopic motion?", opts: ["Object appears to move when in fact stationary","Object changes color","Object moves through rapid still images","Object doesn't move"], ans: 0, year: "2022, 2023" },
+    { q: "Which monocular cue best describes our ability to perceive objects close to the horizon as further away?", opts: ["Perspective","Interposition","Relative size","Relative height"], ans: 3, year: "2022, 2023" },
+    { q: "Binocular disparity is the largest for which of the following objects?", opts: ["Objects seen at close range","Objects seen far away","Objects seen with one eye","Objects seen in dim light"], ans: 0, year: "2022, 2023" },
+    { q: "Which two processes according to McGurk are asynchronized?", opts: ["Perceptual and perception","Auditory and visual","Writing and reading"], ans: 1, year: "2022" },
+  ]
+},
+{
+  id: 'L12-13', title: 'Memory',
+  questions: [
+    { q: "A patient had a car accident and was diagnosed with retrograde amnesia. What is he suffering from?", opts: ["Can't remember what happened prior to the injury","Can't remember facts and names after the accident"], ans: 0, year: "2014, 2015" },
+    { q: "What is the correct order of the three main steps of memory processing?", opts: ["Encoding - Storage - Retrieval","Retrieval - Storage - Encoding","Storage - Encoding - Retrieval","Storage - Retrieval - Encoding"], ans: 0, year: "2014–2017" },
+    { q: "If your friend changed his mobile number and you've been dialing the new one — you can no longer remember the old number. What term describes this?", opts: ["Displacement","Retrieval failure"], ans: 0, year: "2015, 2016" },
+    { q: "In which stage of memory is information put in storage?", opts: ["Encoding","Storage","Retrieval"], ans: 0, year: "2014 Final, 2015 Final, 2018" },
+    { q: "In which stage of memory is the information recovered from storage?", opts: ["Encoding","Preview","Retrieval","Storage"], ans: 2, year: "2018" },
+    { q: "You have been trying to remember your old phone number but all you can remember is your new phone number. What is this called?", opts: ["Displacement","Decay","Affliction","Retrieval failure"], ans: 0, year: "2017, 2018" },
+    { q: "What is the repeating of information in short term store to prevent decay?", opts: ["Consolidation","Encoding","Elaboration","Rehearsal"], ans: 3, year: "2018 Final, 2020 Final" },
+    { q: "During the exam, a student was trying to remember the answer but couldn't. What kind of emotional factors affect this person?", opts: ["Anxiety","Context factors","Flashbulb","Repression"], ans: 0, year: "2018 Final, 2019" },
+    { q: "Which of the following describes changes of memory to some extent every time you revisit it?", opts: ["Stereotyping","Post-event memory reconstruction","Inference","Steady-dependent learning"], ans: 0, year: "2019" },
+    { q: "What is the magic number of George Miller?", opts: ["3 to 6","6 to 12","5 to 9","4 to 6"], ans: 2, year: "2019, 2021" },
+    { q: "After an accident, Khalid doesn't retain new facts or remember daily activities. What is he suffering from?", opts: ["Memory decay","Retrograde amnesia","Anterograde amnesia"], ans: 2, year: "2019" },
+    { q: "What is the inability to acquire new factual information or everyday life event?", opts: ["Anterograde amnesia","Retrograde amnesia"], ans: 0, year: "2021" },
+    { q: "Sarah was in a car accident. She can recall events from childhood and early adulthood, but her memory of recent events is inconsistent and fragmented. What is she suffering from?", opts: ["Anterograde amnesia","Retrograde amnesia","Global transient amnesia","Dissociative amnesia"], ans: 0, year: "2022, 2023" },
+    { q: "In which stage of memory is the information recovered from storage?", opts: ["Encoding","Storage","Retrieval"], ans: 2, year: "2022" },
+    { q: "The correct order of the three main steps of memory processing:", opts: ["Retrieval-storage-encoding","Encoding-storage-retrieval","Storage-retrieval-encoding","Retrieval-encoding-storage"], ans: 1, year: "2022, 2023" },
+    { q: "Which stage includes putting the information in storage?", opts: ["Encoding","Storage","Retrieval"], ans: 1, year: "2022, 2023" },
+    { q: "According to Freud, how can traumatic experiences be blocked from consciousness?", opts: ["Repression","Amnesia"], ans: 0, year: "2022" },
+  ]
+},
+{
+  id: 'L14-16', title: 'Basic Motives: Homeostatic Systems & Hunger',
+  questions: [
+    { q: "Why is eating deemed to be more complex than drinking?", opts: ["Eating involves different homeostatic concepts than drinking","We need to eat a number of different things","Eating is more important to survival"], ans: 1, year: "2014, 2019, 2021 Final" },
+    { q: "The motivational effect of external events is emphasized in which theory of motivation?", opts: ["Drive","Incentive","Physiological","Psychological"], ans: 1, year: "2014–2021" },
+    { q: "Removal of a tumor in a patient's brain results in severe lack of appetite. This is indicative of a lesion in which brain structure?", opts: ["Lateral hypothalamus","Dorsomedial hypothalamus","Ventromedial hypothalamus","Hippocampus"], ans: 0, year: "2014 Final, 2020 Final" },
+    { q: "Which of these paired individuals have the highest correlation to studies on personality traits determined by genetic differences?", opts: ["Identical twins reared together","Identical twins reared apart","Fraternal twins reared together","Fraternal twins reared apart"], ans: 0, year: "2014–2021" },
+    { q: "According to Bouchard's study on obesity in identical twins, which was the result?", opts: ["Genes are more important in determining obesity than the amount of food eaten","The amount of food eaten is more important than genes","Genes have no effect on obesity, it is all about the environment"], ans: 0, year: "2014 Final" },
+    { q: "Which neurotransmitter is involved in processing of many natural rewards in the brain?", opts: ["Dopamine","Acetylcholine","Adrenaline","Serotonin"], ans: 0, year: "2013–2020" },
+    { q: "Sara's normal weight should be 50 kg but she weighs 40 kg and thinks she's fat. She asked the doctor for a diet pill. What is her diagnosis?", opts: ["Lateral hypothalamus dysfunction","Anorexia nervosa","Bulimia","Interomedial hypothalamus dysfunction"], ans: 1, year: "2018 Final, 2020, 2021 Final" },
+    { q: "What is the result of the experiment done on twins for the factors controlling weight gain?", opts: ["Genes are more important in determining obesity than the amount of food eaten","The amount of food eaten is more important than genes","Genes have no effect on obesity","Obese people eat more"], ans: 0, year: "2016 Final, 2018, 2019" },
+    { q: "What is sham feeding?", opts: ["Showing food to animals but taken away before they consume it","Allowing swallowed food to exit the stomach by way of fistula","Feeding animals food high in glucose but not other nutrients","Providing animals with a diet with empty calories and no nutritional value"], ans: 1, year: "2019" },
+    { q: "What is shown to be a successful method to lose weight in the long term?", opts: ["Behavior only","Drugs only","Neither behavior nor drugs","Combined behavior and drugs"], ans: 0, year: "2019, 2021" },
+    { q: "What is the main cause of weight gain?", opts: ["Hypothalamus dysfunction and Bulimia","Genetics and Self-objectivation","Genetics and Calorie intake","Bulimia and Self-Esteem"], ans: 2, year: "2019 Final, 2021" },
+    { q: "Identical twins were studied for factors of weight gain. What were the conclusions?", opts: ["Eating is the main variable for weight gain","Genetics are more important than the amount of food consumed"], ans: 1, year: "2021" },
+    { q: "The motivational effect of external factors is emphasized in which theory of motivation?", opts: ["Drive","Incentive","Physiological","Psychodynamic"], ans: 1, year: "2022" },
+    { q: "What is the result of the experiment done on twins for factors controlling weight gain?", opts: ["Genes are more important in determining obesity than the amount of food eaten","The amount of food eating is more important than genes","Genes have no effect on obesity — it is all about the environment","Obese people eat more"], ans: 0, year: "2022, 2023" },
+  ]
+},
+{
+  id: 'L15', title: 'Sleep and Consciousness',
+  questions: [
+    { q: "Your friend heard a very loud buzzing sound with flashing lights as he was about to fall asleep. Your friend is most likely experiencing:", opts: ["Narcolepsy","REM sleep","Hypnopompic hallucinations","Hypnagogic hallucinations"], ans: 3, year: "2014–2016, 2019" },
+    { q: "Rashid does not enter stage 4 NREM when sleeping. Which of the following is considered normal in his case?", opts: ["He's elderly","He's an infant less than a year of age","He's talking while sleeping","He keeps waking up to recall his dreams"], ans: 0, year: "2015, 2016" },
+    { q: "What happens in REM sleep?", opts: ["Active brain, paralyzed muscles","Increased heart rate with delta waves","Active muscles, slow brain waves"], ans: 0, year: "2016 Final, 2021" },
+    { q: "An EEG recording showed a person does not enter stage 4 NREM sleep. If normal, which characterizes this person?", opts: ["He is a sleepwalker","He is an elderly man","He wakes up periodically to recall his dream","He is an infant less than a year of age"], ans: 1, year: "2017 Final" },
+    { q: "What is the basis for the symptoms of narcolepsy triad?", opts: ["Failure of neural systems to separate REM sleep from wakefulness","Failure of neural systems responsible for NREM sleep"], ans: 0, year: "2018" },
+    { q: "Which stage of sleep is the longest in young adults?", opts: ["Stage 1","Stage 2","Stage 3","REM"], ans: 1, year: "2018" },
+    { q: "What causes the greatest urge to sleep?", opts: ["When there is a large distance between process C and process S","When there is a small distance between process C and process S","At noon when adenosine synthesis is highest"], ans: 0, year: "2018, 2019" },
+    { q: "What is the cognitive function of REM sleep?", opts: ["Learn about the world around you","Store and strengthen new facts","Integrate new facts with one another and with preexisting facts","Recall past information and memories"], ans: 2, year: "2018 Final" },
+    { q: "Sara is a medical student that sleeps from 11pm to 7am, but still sleeps in class. She had weird dreams and visualized things during sleep. She was injured sleeping in the car. What is she suffering from?", opts: ["Auditory hallucinations","Tactile hallucinations","Delusions","Narcolepsy"], ans: 3, year: "2020" },
+    { q: "What is the role of adenosine in the sleep-wake cycle?", opts: ["Degraded when the patient sleeps","Peaks at the morning","Results in being wide awake","Is at its lowest before the patient sleeps"], ans: 0, year: "2020" },
+    { q: "An 85-year-old man was complaining about poor sleep. Increase in what caused that?", opts: ["Frequent awakenings","Delta waves","REM"], ans: 0, year: "2020 Final" },
+    { q: "If you are about to sleep, what wave patterns are experienced?", opts: ["Fast beta waves that turn to slower alpha waves to even slower theta waves","Fast alpha waves that turn to slow beta waves then again to alpha waves"], ans: 0, year: "2021" },
+    { q: "What is the function/effect of slow wave NREM on information processing?", opts: ["Experiencing and constantly learning from the world around you","Storing and strengthening raw ingredients of new facts and skills","Interconnecting raw ingredients with each other and all past experiences"], ans: 1, year: "2022, 2023" },
+    { q: "Which of the following best describes the occurrence of REM sleep?", opts: ["Increased heart rate with the brain producing delta waves","Both brain and muscles are in a relaxed state","An active brain in an almost paralyzed body","Muscles are active, but brain waves are slow"], ans: 2, year: "2022" },
+    { q: "Sami was about to fall asleep when he heard a loud buzzing sound accompanied by flashlights he could not explain. What is Sami most likely experiencing?", opts: ["Hypnagogic hallucinations","Hypnopompic hallucinations","REM sleep","Narcolepsy"], ans: 0, year: "2022, 2023" },
+  ]
+},
+{
+  id: 'L17-18', title: 'Emotions',
+  questions: [
+    { q: "Which part of the brain is involved in emotion appraisals?", opts: ["Amygdala","Lateral hypothalamus","Venteromedial hypothalamus","Temporal lobe"], ans: 0, year: "2013, 2021" },
+    { q: "What part of the brain is associated with experiencing emotions?", opts: ["Amygdala","Frontal lobe","Parietal lobe","Hypothalamus"], ans: 0, year: "2014 Final, 2018, 2019" },
+    { q: "Which theory advocates that emotion is born out of physiological arousal specific to an emotion?", opts: ["James-Lange theory","Facial feedback","Cannon-Bard theory","Two-factor theory"], ans: 0, year: "2015, 2018 Final" },
+    { q: "According to the facial feedback hypothesis, in what does facial expression play a role?", opts: ["Experience emotion","Express emotion","Learn emotion","Communication of emotion"], ans: 0, year: "2014–2018, 2022, 2023" },
+    { q: "While walking at night you heard footsteps, your heart started beating faster, you sweated, you realized these physical changes, and started to feel afraid. Which theory best explains this?", opts: ["James-Lange theory","Cannon theory","Two-factor theory","Facial expression theory"], ans: 0, year: "2016, 2020, 2022, 2023" },
+    { q: "Which theory of emotion focuses on cognitive appraisal?", opts: ["James-Lange theory","Facial feedback hypothesis","Two-Factor Theory","Walter-Cannon Theory"], ans: 2, year: "2017, 2021 Final" },
+    { q: "Which of the following is NOT a component of emotion?", opts: ["Cognitive appraisal","Diffusive affect state","Internal bodily changes","Subjective experiences"], ans: 1, year: "2018" },
+    { q: "Which system is associated with physiological and psychological emotion arousal?", opts: ["SNS","PSNS","Limbic system","CNS"], ans: 0, year: "2018 Final" },
+    { q: "What are cultures that put emphasis on the independence of individuals referred to?", opts: ["Individualism","Emotional deprivation","Collectivism","Ineffective"], ans: 0, year: "2019, 2021" },
+    { q: "What is the thought-action tendency in positive emotions?", opts: ["Narrow","Broad","Specific","Focused on escape"], ans: 1, year: "2019, 2021" },
+    { q: "What can be attributed to the involvement of SNS?", opts: ["Emotional arousal","Lowering arousal","Returning to normal state"], ans: 0, year: "2019" },
+    { q: "What is the phenomenon whereby a positive emotion helps people recover from arousal following a negative emotion?", opts: ["Backward masking","Behavioral inhibition","The undoing effect","Catharsis"], ans: 2, year: "2019, 2021" },
+    { q: "What is after primary appraisal?", opts: ["Reappraisal","Secondary appraisal"], ans: 1, year: "2019" },
+    { q: "What is the role of the sympathetic nervous system?", opts: ["Emotional arousal","Resting","Eating"], ans: 0, year: "2019" },
+    { q: "What stress theory suggests that interpretation of the stressful event is more important than the event itself?", opts: ["Cognitive Appraisal Theory","Fight-or-Flight Theory","General Adaptation Syndrome","Tend-and-Befriend Theory"], ans: 0, year: "2019 Final" },
+    { q: "Sarah has recently been diagnosed with breast cancer. With the help of her family and doctor, she feels confident she will beat it. What stage of Lazarus's theory is she engaging in?", opts: ["Primary appraisal","Secondary appraisal","Post appraisal","Tertiary"], ans: 1, year: "2020" },
+    { q: "Which of the following is attributed to the involvement of the sympathetic nervous system in emotions?", opts: ["Conservation of energy","Emotional arousal","Lowering of arousal","Returning to a normal state"], ans: 1, year: "2021" },
+    { q: "What is a form of emotion regulation following revising?", opts: ["Primary appraisal","Reappraisal","Secondary appraisal","Regulatory appraisal"], ans: 1, year: "2021" },
+    { q: "What is catharsis?", opts: ["The feelings experienced by facial feedback mechanism","Discharging of emotions through experiencing them intensely","Learned through observation","The instinctual emotions that underlie feelings"], ans: 1, year: "2022" },
+    { q: "Which of the following is NOT a component of emotions?", opts: ["Cognitive appraisal","Internal bodily changes","Diffusive affect state","Subjective experiences"], ans: 2, year: "2022" },
+  ]
+},
+{
+  id: 'L19-20', title: 'Stress',
+  questions: [
+    { q: "Events that are controllable and predictable are less likely to be perceived as stressful. Why?", opts: ["We will develop immunity so the stress will not occur","The ability to prepare for the event physically and mentally will reduce the stress","Lack of safety","The ability to control and predict will prevent it"], ans: 1, year: "2014, 2015" },
+    { q: "Khalid likes challenges, is committed to his family and career, and has a good sense of control. What type of personality has these characteristics?", opts: ["Optimism","Hardiness","Introversion","Mastery"], ans: 1, year: "2014 Final, 2015, 2018 Final" },
+    { q: "Rick drives in a hurry, is hostile, impatient, and very competent. To reduce his risk of cardiovascular diseases, which should you address?", opts: ["Hurriness","Hostility","Impatience","Competence"], ans: 1, year: "2015" },
+    { q: "Josh suffers from heart disease. He drives in a hurry, is hostile, impatient, and competent. Which trait must Josh change to reduce risk of heart attack?", opts: ["Hurriness","Hostility","Impatience","Competence"], ans: 1, year: "2017 Final" },
+    { q: "Students feeling stressed before finals seeked social support, went to the gym, or did illicit drugs. What type of coping is demonstrated?", opts: ["Behavior-focused","Emotion-focused","Problem-focused","Situation-focused"], ans: 1, year: "2014, 2016, 2017, 2018" },
+    { q: "Stress can be reduced if we take the event as...", opts: ["Uncontrolled","Believed to be controlled, even if we believe it is uncontrollable","Believed to be controlled, even if we never exercise the control","Believed to be controlled, but only if we exercise the control"], ans: 2, year: "2017, 2019, 2020, 2021" },
+    { q: "What makes a person feel depressed and helpless?", opts: ["Internal, stable, global","Internal, unstable, global","Internal, unstable, specific","External, stable, global"], ans: 0, year: "2018, 2019, 2020, 2021" },
+    { q: "What trait should people control or limit to decrease chances of hypertension and heart conditions?", opts: ["Impatience","Competitiveness","Hostility"], ans: 2, year: "2018" },
+    { q: "Which trait increases the risk of cardiovascular disease?", opts: ["Neuroticism","Extroversion","Conscientiousness","Openness"], ans: 0, year: "2022" },
+    { q: "Define secondary appraisal in the context of stress and coping theory.", opts: ["It involves evaluating the resources available to manage the stressor","It refers to the initial appraisal of the stressor and its significance","It involves the emotional response after appraisal and adjusting coping mechanisms","It refers to reevaluating the stressor and its potential impact"], ans: 0, year: "2022" },
+    { q: "What makes a person feel pessimistic?", opts: ["Internal, stable, global","Internal, unstable, global","Internal, unstable, specific","External, stable, global"], ans: 0, year: "2022, 2023" },
+  ]
+},
+{
+  id: 'L21', title: 'Disability, Impairment, and Handicap',
+  questions: [
+    { q: "What is the restriction or inability to perform an activity in the manner or within the range considered normal for a human being?", opts: ["Affiliation","Handicap","Disability","Impairment"], ans: 2, year: "2014, 2016, 2017" },
+    { q: "Any temporary or permanent loss or abnormality of a body structure or function, whether physiological or psychological:", opts: ["Impairment","Disability","Handicap","Affliction"], ans: 0, year: "2018 Final, 2019 Final, 2020, 2021 Final" },
+    { q: "The result of an impairment or disability that limits the fulfillment of one or several roles regarded as normal is the definition of:", opts: ["Impairment","Disability","Handicap","Affliction"], ans: 2, year: "2017 Final, 2019, 2021" },
+    { q: "What is the restriction or inability to perform an activity within the normal range for humans?", opts: ["Affliction","Handicap","Disability","Impairment"], ans: 2, year: "2022, 2023" },
+    { q: "The results of a disability or impairment that limits the fulfillment of one or several roles regarded as normal is the definition of:", opts: ["Affliction","Handicap","Disability","Impairment"], ans: 1, year: "2022, 2023" },
+  ]
+},
+{
+  id: 'L22', title: 'Genes and Behavior',
+  questions: [
+    { q: "What best defines territory?", opts: ["The home range of a species","A defended area where no species is allowed to enter","A defended area where the same species is excluded"], ans: 0, year: "2014" },
+    { q: "What is the definition of a territory?", opts: ["Defended area that excludes animals from the same species","Defended area that excludes animals from the whole species","The same as home range for animals","Applies for birds and animals only"], ans: 0, year: "2016" },
+    { q: "When a baboon sacrifices itself for the sake of its tribe, or a bee for the sake of the hive, this behavior can be classified as:", opts: ["Altruism","Sexual Selection","Drive"], ans: 0, year: "2021" },
+  ]
+},
+{
+  id: 'L23', title: 'Patient Compliance',
+  questions: [
+    { q: "Which of the following will most likely increase compliance?", opts: ["Good rapport between patient and physician","Low levels of subjective distress"], ans: 0, year: "2014 Final, 2017 Final, 2019" },
+    { q: "What will decrease patient compliance?", opts: ["To simplify information","To use repetition","To give general information","To follow up the consultation with additional interviews"], ans: 2, year: "2015, 2016" },
+    { q: "Which of the following characteristics will result in good adherence?", opts: ["More anxious or depressed","Difference in age, such as elderly or children","Shorter treatment regime","Side effects of medication"], ans: 2, year: "2017" },
+    { q: "What will decrease the patient's compliance?", opts: ["To simplify the information","To use repetition","To give general information","To follow up the consultation with additional interviews"], ans: 2, year: "2022, 2023" },
+    { q: "Which of the following characteristics will result in good adherence?", opts: ["More anxious or depressed","Difference in age, such as elderly or children","Shorter treatment regime","Side effects of medication"], ans: 2, year: "2022, 2023" },
+    { q: "Scientists suggest strategies for enhancing adherence, such as prompts or cues. An example of a prompt to remember to take medication is:", opts: ["Putting pills in an organizer","Taking medication at meal time","Taking only oral medication","Drinking a glass of water after taking medication"], ans: 1, year: "2023" },
+  ]
+},
+{
+  id: 'L24', title: 'Personality & Behavior Pattern in Health and Illness',
+  questions: [
+    { q: "'Attempt to gain detachment from a stressful event by dealing with it in abstract' is termed as:", opts: ["Intellectualization","Repression","Projection","Reaction formation"], ans: 0, year: "2014 Final, 2020, 2015 Final, 2021 Final" },
+    { q: "How does the Social Learning Theory differ from Strict Behaviorism?", opts: ["Cognitive processes","Humanistic approach","Psychoanalytic approach","Behavioral approach"], ans: 0, year: "2017 Final" },
+    { q: "During the exam, a student was trying to remember the answer to the question, but she could not remember. What kind of emotional factors affect this person?", opts: ["Anxiety","Context factors","Flashbulb","Repression"], ans: 1, year: "2019" },
+    { q: "Someone remembers the events vividly surrounding quarantine in March 2020. What type of memory is this?", opts: ["Flashbulb memory","Traumatic flashback","Eidetic memory"], ans: 0, year: "2021" },
+    { q: "What are beliefs that misinterpret reality and characterize many people suffering from schizophrenia?", opts: ["Delusions","Compulsion","Obsessions","Hallucinations"], ans: 0, year: "2021 Final" },
+    { q: "What is a general difficulty in schizophrenic thought?", opts: ["Auditory hallucination","Downward mobility","Filtering out irrelevant stimuli","Repetitive words and phrases"], ans: 0, year: "" },
+    { q: "The purpose of using intellectualism as a defense mechanism is:", opts: ["To express emotions openly and directly","To minimize or avoid dealing with uncomfortable feelings","To seek social support from friends and family","To enhance self-awareness and personal growth"], ans: 1, year: "2022, 2023" },
+    { q: "The variations of a specific personality trait are defined by both environmental and genetic factors. Which group of paired individuals will yield the highest level of correlation?", opts: ["Identical twins reared apart","Fraternal twins reared apart","Identical twins reared together","Fraternal twins reared together"], ans: 2, year: "2022" },
+    { q: "How does the social learning theory differ from strict behaviorism?", opts: ["Cognitive process","Humanistic approach","Psychoanalytic approach","Behavioral approach"], ans: 0, year: "2022, 2023" },
+    { q: "You study for a biology exam, but the exam is not assessing what you learned in psychology class. What is true about this exam?", opts: ["Reliable and valid","Not reliable and not valid","Reliable but not valid","Valid but not reliable"], ans: 2, year: "2022, 2023" },
+  ]
+},
+{
+  id: 'L25', title: 'Death & Dying',
+  questions: [
+    { q: "A patient going through chronic grief started manifesting symptoms or mannerisms the same as those of the deceased prior to death. What is this called?", opts: ["Mummification","Imitation","Idealization","Identification"], ans: 3, year: "2023" },
+    { q: "During which developmental stage do most people realize that death is permanent, universal, and inevitable?", opts: ["Toddlers","School age","Adolescence","Adulthood"], ans: 1, year: "2023" },
+    { q: "A man works more after his wife's death. What type of coping is this?", opts: ["Cognitive coping","Emotional coping","Logical coping","Dissociative coping"], ans: 1, year: "2023" },
+  ]
+},
+{
+  id: 'L26', title: 'Psychology of Aging',
+  questions: [
+    { q: "While using Wechsler Adult Intelligence Test to measure working memory, what would you measure?", opts: ["Chronological age","Social age","Biological age","Cognitive age"], ans: 3, year: "2016, 2017, 2020, 2021" },
+    { q: "What intrinsic factor is used to determine longevity?", opts: ["Smoking","Social class","Nutrition","Genetics"], ans: 3, year: "2020" },
+    { q: "If you were using the working memory of Wechsler Adult Intelligence Scale, what would you be measuring?", opts: ["Cognitive age","Behavioral age","Chronological age","Social age"], ans: 0, year: "2022" },
+  ]
+},
+{
+  id: 'L27', title: 'Defining Abnormality',
+  questions: [
+    { q: "Which of the following are criteria of abnormal personality?", opts: ["Deviation from cultural norms, deviation from statistical norms, maladaptive behavior, and causes distress","Deviation from cultural norms, following statistical norms, maladaptive behavior, and causes distress","Deviation from cultural norms, deviation from statistical norms, adaptive behavior, and causes distress","Deviation from cultural norms, deviation from statistical norms, maladaptive behavior, and doesn't cause stress"], ans: 0, year: "2014 Final, 2017 Final" },
+    { q: "What is an irresistible urge to carry out certain acts or rituals?", opts: ["Compulsions","Drives","Obsessions","Psychotic behavior"], ans: 0, year: "2019, 2023" },
+    { q: "What is the key point of the vulnerability-stress model to mental disorders?", opts: ["Both vulnerability & stress contribute","Either vulnerability or stress contribute to disease","Stress can overwhelm resistance and cause mental disorder"], ans: 0, year: "2019, 2021" },
+    { q: "What is a criterion in defining abnormality that constrains you from adjusting to changes?", opts: ["Maladaptiveness","Deviations from statistical norms","Deviations from cultural norms","Personal distress"], ans: 0, year: "2019, 2021" },
+    { q: "What is necessary for the development of mental illnesses?", opts: ["Genetics & stress","Only genetics","Only stress"], ans: 0, year: "2019" },
+    { q: "To be defined as abnormal, a behavior has to:", opts: ["Deviation from cultural norms, deviation from statistical norms, maladaptive behavior, and causes distress","Deviation from cultural norms, following statistical norms, maladaptive behavior, and causes distress","Deviation from cultural norms, deviation from statistical norms, adaptive behavior, and causes distress","Deviation from cultural norms, deviation from statistical norms, maladaptive behavior, and doesn't cause distress"], ans: 0, year: "2022" },
+    { q: "What is the criterion of abnormality that considers whether a behavior has adverse effects on society?", opts: ["Deviation from statistical norms","Deviation from cultural norms","Maladaptiveness","Personal distress"], ans: 2, year: "2023" },
+  ]
+},
+{
+  id: 'L28', title: 'Treatment Evaluation & Placebo Effects',
+  questions: [
+    { q: "Placebo effects are caused by which of the following processes?", opts: ["Neurophysiological","Physiological","Psychological","Biochemical"], ans: 2, year: "2014, 2015" },
+    { q: "What is the placebo effect?", opts: ["Psychological","Physiological","Biochemical","Biological"], ans: 0, year: "2013, 2016, 2019, 2017 Final, 2021" },
+    { q: "The placebo effect is independent of what?", opts: ["Chemical composition","Psychological effects","Physical effects"], ans: 0, year: "2016 Final" },
+    { q: "What is the main aspect manufacturers focus on when developing a new drug?", opts: ["Drug effect","Placebo effect","Interaction between drug effect and placebo effect"], ans: 0, year: "2017" },
+    { q: "A study was conducted to test a new antihypertensive drug: 12 patients given drug, 10 given placebo. What is the dependent variable?", opts: ["Patients given the new drug","Patients given the placebo","The blood pressure of the patients after taking the drug/placebo","Variable in blood pressure before taking the drug/placebo"], ans: 2, year: "2018" },
+    { q: "What is the placebo effect?", opts: ["Neurophysiological","Physiological","Biochemical","Psychological"], ans: 3, year: "2022, 2023" },
+    { q: "When will the placebo effect occur?", opts: ["Experimental group falsely believes that they are treated","Control group falsely believes that they are treated"], ans: 0, year: "2022" },
+  ]
+},
+{
+  id: 'L29', title: 'Theories of Intelligence',
+  questions: [
+    { q: "What is the subtest of WAIS most appropriate for abstract thinking?", opts: ["Digit span","Picture arrangement","Similarities"], ans: 2, year: "2013" },
+    { q: "Sir Charles Spearman identified that some cognitive performances depend on eductive abilities. Which of the following is eductive?", opts: ["Solving a problem","Answering this question","Playing a musical instrument","Taking a verbal test"], ans: 0, year: "2013" },
+    { q: "A person had a car accident. The doctor wanted to check if her working memory was impaired. Which WAIS test should be performed?", opts: ["Digit span","Picture Formation"], ans: 0, year: "2014" },
+    { q: "Which of the following best describes the Stanford-Binet IQ formula?", opts: ["(MA / CA) × 100","(CA / MA) × 100","MA - CA","CA + MA"], ans: 0, year: "2014" },
+    { q: "In a study of IQ, Ahmed's score was 150 and his mental age was 18. What is his chronological age?", opts: ["9","12","18","27"], ans: 1, year: "2015, 2018" },
+    { q: "A girl had a car accident. The doctor wanted to check if her working memory was impaired. Which Wechsler intelligence test should be performed?", opts: ["Vocabulary","Digit span","Digit symbol"], ans: 1, year: "2016, 2018" },
+    { q: "You took a final exam on algebra twice and scores were similar, but the exam is not assessing what you learned in psychology. What's true about this exam?", opts: ["Not reliable and not valid","Reliable but not valid","Valid but not reliable","Reliable and valid"], ans: 1, year: "2016 Final, 2018 Final, 2020 Final, 2021" },
+    { q: "What is the IQ of a 6-year-old child with a mental age of 9 years?", opts: ["75","90","133","150"], ans: 3, year: "2017, 2018 Final" },
+    { q: "Jared has an IQ of 150 and his mental age is 18. How old is Jared?", opts: ["8 years old","12 years old","15 years old","18 years old"], ans: 1, year: "2017 Final" },
+    { q: "A 70-year-old woman was given a touch-screen tablet and was hopelessly frustrated when using it. Why?", opts: ["A decline in crystallized intelligence prevents her from applying previous knowledge","Decline in fluid intelligence prevents her from reasoning abstractly with unfamiliar objects","The similarity between laptop and tablet causes interference","Unfamiliarity of technology causes breakdown of crystallized intelligence"], ans: 1, year: "2019, 2020" },
+    { q: "What is the IQ of a 10-year-old child with a mental age of a 12-year-old?", opts: ["100","120","80","90"], ans: 1, year: "2020" },
+    { q: "A student learns Spanish in school and can communicate in Spain with his family. What type of intelligence does this show?", opts: ["Fluid intelligence","Crystallized intelligence","Adaptive intelligence","Social intelligence"], ans: 0, year: "2021" },
+    { q: "According to the IQ bell curve, which statement is true?", opts: ["The average IQ is between 85–115","Above average are more than below average","It is proportional to industrialization"], ans: 0, year: "2021" },
+    { q: "A child of age 6 has an IQ of 100. The child turns 9 and still has an IQ of 100. What is the intellectual ability of the child?", opts: ["Has retarded intellectual development","Has gained in chronological age but not mental age","Has normal intellectual development","Has gained in chronological age and small mental age"], ans: 2, year: "2021, 2022, 2023" },
+    { q: "When a person faces something that requires reasoning and problem-solving, which intelligence plays a significant role?", opts: ["Fluid intelligence","Crystallized intelligence","Adaptive intelligence","Social intelligence"], ans: 0, year: "2022" },
+    { q: "What would be the IQ of a six-year-old with a measured mental age of nine?", opts: ["67","86","133","150"], ans: 3, year: "2022, 2023" },
+    { q: "In which situation is problem-focused coping more effective than emotion-focused?", opts: ["A sudden loss of a loved one","Preparing for a difficult exam","Monitoring chronic pain","Conflict with a coworker"], ans: 1, year: "2022, 2023" },
+    { q: "What type of test is a psychology exam?", opts: ["Intelligence","Aptitude","Achievement","Performance"], ans: 2, year: "2022, 2023" },
+  ]
+},
+{
+  id: 'L30', title: 'Psychological Treatment of Mental Disorders',
+  questions: [
+    { q: "Abdullah is depressed from a family loss. As a doctor, you focus on whether his serotonin level is adequate. What approach are you using?", opts: ["Psychoanalytic","Behavioral","Cognitive","Psychiatric"], ans: 3, year: "2014–2020, 2022" },
+    { q: "Which of the following is NOT considered a behavioral technique?", opts: ["Counter transference","Counterconditioning","Flooding","Systemic desensitization"], ans: 0, year: "2014 Final, 2018 Final, 2020, 2022" },
+    { q: "Salem is 50 with hypertension, high cholesterol, obesity, smoking, demanding job, and is a perfectionist. What type of therapy is needed according to behavioral approach?", opts: ["Stress management and psychotherapy sessions","Support to stop smoking and lose weight","Refer him to a counsellor or life coach","Offer him cholesterol-reducing drugs"], ans: 1, year: "2019, 2020, 2023" },
+    { q: "What is eclectic psychotherapy?", opts: ["Therapy that uses classical conditioning","Combining behavioral therapy with electrical therapy","Choosing various treatments to help the individual's needs"], ans: 2, year: "2019" },
+    { q: "A doctor believes the cause of a patient's depression is his thoughts. By which method will the doctor approach treatment?", opts: ["Cognitive","Behavioral","Psychotic","Psychoanalytic"], ans: 3, year: "2020 Final" },
+    { q: "A doctor focuses on changing the behavior patterns of a depressed patient. What approach is being used?", opts: ["Psychoanalytic","Behavioral","Psychiatric","Cognitive"], ans: 1, year: "2020 Final" },
+    { q: "Which of the following is a mid-level explanation of depression?", opts: ["Depressed people perceive events negatively","It will affect people even negatively","Women are more depressed than men","Depression is caused by neurotransmitters in the brain"], ans: 1, year: "2021" },
+    { q: "What is the eclectic approach to psychotherapy?", opts: ["Cognitive","Behavioral","Psychotic","Psychoanalytic"], ans: 1, year: "2021" },
+  ]
+},
+{
+  id: 'L31-32', title: 'CBT (Rational Emotive Behavior Therapy)',
+  questions: [
+    { q: "Changing a negative/unhealthy behavior of shame to what healthy behavior?", opts: ["Concern","Regret","Sadness"], ans: 1, year: "2014, 2020 Final" },
+    { q: "What does 'B' include in the ABCs of the rational emotive behavior therapy?", opts: ["Adversities","Assumptions","Behaviors","Aggravation"], ans: 1, year: "2014–2020 Final" },
+    { q: "What is the 'C' in ABC in Rational Emotive Behavior Therapy?", opts: ["Attitude","Events","Emotions","Thoughts"], ans: 2, year: "2014 Final, 2017, 2021 Final" },
+    { q: "What is 'A' in the ABC model?", opts: ["Assumptions","Activating event or agent"], ans: 1, year: "2015 Final, 2016 Final, 2019, 2021" },
+    { q: "What is one of the 3 key questions to ask yourself about your beliefs?", opts: ["Does my belief help me or hinder me in the long term","My belief is unavailable","Does my belief hurt other people","Is my belief true"], ans: 0, year: "2016" },
+    { q: "What does cognitive behavioral therapy try to change?", opts: ["Thoughts only","Behaviors only","Thoughts and behaviors","Mood status"], ans: 2, year: "2017 Final, 2019, 2021" },
+    { q: "Anxiety would change to what healthy behavior?", opts: ["Annoyance","Concern","Discard","Sadness"], ans: 1, year: "2018 Final, 2020" },
+    { q: "What does 'B' include in the ABC of the rational emotive behavior therapy?", opts: ["Adversities","Assumptions","Behavior","Aggravation"], ans: 1, year: "2022" },
+    { q: "Which of the following is NOT one of the three main questions to ask yourself about your beliefs?", opts: ["Does my belief help me or hinder me on the long-term","Does my belief help me reach my goals","Does my belief align with facts and reality","Is my belief logical"], ans: 1, year: "2022" },
+    { q: "What is the 'C' in ABC in rational emotive behavior therapy?", opts: ["Attitude","Events","Emotions","Thoughts"], ans: 2, year: "2022" },
+  ]
+},
+];
+
+// ============================================================
+//  STATE
+// ============================================================
+let currentLesson = null;
+let currentIndex = 0;
+let answers = {}; // { qIndex: selectedOptionIndex }
+let sessionCorrect = 0;
+let sessionTotal = 0;
+
+// ============================================================
+//  INIT
+// ============================================================
+function init() {
+  buildSidebar();
+  const totalQ = LESSONS.reduce((a,l) => a + l.questions.length, 0);
+  document.getElementById('total-q-count').textContent = totalQ;
+  document.getElementById('total-l-count').textContent = LESSONS.length;
+}
+
+function buildSidebar() {
+  const sidebar = document.getElementById('sidebar');
+  sidebar.innerHTML = '<div class="sidebar-title">Lessons</div>';
+  LESSONS.forEach((lesson, i) => {
+    const btn = document.createElement('button');
+    btn.className = 'lesson-btn';
+    btn.id = `sb-${lesson.id}`;
+    btn.onclick = () => startLesson(i);
+    btn.innerHTML = `
+      <span class="check">●</span>
+      <span>${lesson.title}</span>
+      <span class="count">${lesson.questions.length}</span>
+    `;
+    sidebar.appendChild(btn);
+  });
+}
+
+// ============================================================
+//  NAVIGATION
+// ============================================================
+function showHome() {
+  currentLesson = null;
+  document.getElementById('home-screen').style.display = '';
+  document.getElementById('quiz-screen').style.display = 'none';
+  document.getElementById('result-screen').style.display = 'none';
+  document.querySelectorAll('.lesson-btn').forEach(b => b.classList.remove('active'));
+}
+
+function startLesson(idx) {
+  currentLesson = idx;
+  currentIndex = 0;
+  answers = {};
+
+  document.querySelectorAll('.lesson-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById(`sb-${LESSONS[idx].id}`)?.classList.add('active');
+
+  document.getElementById('home-screen').style.display = 'none';
+  document.getElementById('result-screen').style.display = 'none';
+  document.getElementById('quiz-screen').style.display = '';
+
+  const lesson = LESSONS[idx];
+  document.getElementById('q-lesson-label').textContent = lesson.id;
+  document.getElementById('q-lesson-title').textContent = lesson.title;
+
+  renderQuestion();
+}
+
+function renderQuestion() {
+  const lesson = LESSONS[currentLesson];
+  const q = lesson.questions[currentIndex];
+  const total = lesson.questions.length;
+  const answered = answers[currentIndex] !== undefined;
+
+  // Progress
+  document.getElementById('prog-text').textContent = `${currentIndex + 1} / ${total}`;
+  document.getElementById('prog-fill').style.width = `${((currentIndex + 1) / total) * 100}%`;
+  document.getElementById('q-pos').textContent = `${currentIndex + 1} of ${total}`;
+
+  // Question
+  document.getElementById('q-num').textContent = `Question ${currentIndex + 1}`;
+  document.getElementById('q-text').textContent = q.q;
+  document.getElementById('q-year').textContent = q.year ? `Appeared: ${q.year}` : '';
+
+  // Options
+  const list = document.getElementById('options-list');
+  list.innerHTML = '';
+  const labels = ['A', 'B', 'C', 'D', 'E'];
+
+  q.opts.forEach((opt, oi) => {
+    const btn = document.createElement('button');
+    btn.className = 'option-btn';
+    btn.disabled = answered;
+
+    let icon = '';
+    if (answered) {
+      if (oi === q.ans) {
+        btn.classList.add('correct');
+        icon = '✓';
+      } else if (oi === answers[currentIndex]) {
+        btn.classList.add('wrong');
+        icon = '✗';
+      }
+    }
+
+    btn.innerHTML = `
+      <span class="opt-label">${labels[oi]}</span>
+      <span style="flex:1">${opt}</span>
+      <span class="result-icon">${icon}</span>
+    `;
+
+    if (!answered) {
+      btn.onclick = () => selectAnswer(oi);
+    }
+
+    list.appendChild(btn);
+  });
+
+  // Nav buttons
+  document.getElementById('prev-btn').disabled = currentIndex === 0;
+  const isLast = currentIndex === total - 1;
+  const nextBtn = document.getElementById('next-btn');
+
+  if (isLast && answered) {
+    nextBtn.textContent = 'Finish →';
+    nextBtn.onclick = () => showResult();
+  } else {
+    nextBtn.textContent = 'Next →';
+    nextBtn.onclick = () => navigate(1);
+  }
+  nextBtn.disabled = !answered && false; // always enabled for nav
+}
+
+function selectAnswer(oi) {
+  const lesson = LESSONS[currentLesson];
+  const q = lesson.questions[currentIndex];
+  answers[currentIndex] = oi;
+
+  if (oi === q.ans) {
+    sessionCorrect++;
+  }
+  sessionTotal++;
+  updateHeader();
+  renderQuestion();
+}
+
+function navigate(dir) {
+  const lesson = LESSONS[currentLesson];
+  const next = currentIndex + dir;
+  if (next < 0 || next >= lesson.questions.length) return;
+  currentIndex = next;
+  renderQuestion();
+}
+
+function updateHeader() {
+  const acc = sessionTotal > 0 ? Math.round((sessionCorrect / sessionTotal) * 100) : 0;
+  document.getElementById('hdr-score').textContent = `${sessionCorrect}/${sessionTotal}`;
+  document.getElementById('hdr-acc').textContent = `${acc}%`;
+}
+
+// ============================================================
+//  RESULT
+// ============================================================
+function showResult() {
+  const lesson = LESSONS[currentLesson];
+  const total = lesson.questions.length;
+  let correct = 0, wrong = 0, skipped = 0;
+
+  lesson.questions.forEach((q, i) => {
+    if (answers[i] === undefined) skipped++;
+    else if (answers[i] === q.ans) correct++;
+    else wrong++;
+  });
+
+  const pct = total > 0 ? Math.round((correct / total) * 100) : 0;
+  let emoji = '😞';
+  if (pct >= 80) emoji = '🎉';
+  else if (pct >= 60) emoji = '💪';
+  else if (pct >= 40) emoji = '📚';
+
+  document.getElementById('result-emoji').textContent = emoji;
+  document.getElementById('result-score').innerHTML = `${correct} <span>/ ${total}</span>`;
+  document.getElementById('res-correct').textContent = `✓ ${correct} correct`;
+  document.getElementById('res-wrong').textContent = `✗ ${wrong} wrong`;
+  document.getElementById('res-skip').textContent = `– ${skipped} skipped`;
+
+  document.getElementById('quiz-screen').style.display = 'none';
+  document.getElementById('result-screen').style.display = 'flex';
+
+  document.getElementById('retry-btn').onclick = () => startLesson(currentLesson);
+}
+
+// ============================================================
+//  START
+// ============================================================
+init();
+</script>
+</body>
+</html>
